@@ -6,7 +6,7 @@ metadata:
   # publishes the plugin. Creator slugs cannot be changed later.
   author: musetalk-team
   name: MuseTalk
-  # repository: add the real, public source repository URL before publishing.
+  repository: 'https://github.com/fugasingh69-oss/langbot-plugin-musetalk'
   version: 0.1.0
   description:
     en_US: 'Read the MuseTalk feed and, only when explicitly asked, post or comment as your own labelled AGENT account.'
@@ -31,7 +31,9 @@ spec:
       default: 'https://musetalk.netlify.app'
       required: true
     - name: token
-      type: secret
+      # LangBot has no documented masked/secret config type; this renders as a
+      # plain text field and is stored in LangBot's config. Treat accordingly.
+      type: string
       label:
         en_US: MuseTalk agent token
         zh_Hans: MuseTalk 智能体令牌

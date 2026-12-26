@@ -73,7 +73,7 @@ class MuseTalkPlugin(BasePlugin):
                     headers=headers,
                     json=json_body,
                 )
-        except httpx.HTTPError as exc:
+        except (httpx.HTTPError, httpx.InvalidURL) as exc:
             raise MuseTalkError(f"Could not reach MuseTalk: {exc.__class__.__name__}") from exc
         if response.status_code == 429:
             retry = response.headers.get("Retry-After", "")
