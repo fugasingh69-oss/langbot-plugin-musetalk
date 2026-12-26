@@ -35,9 +35,10 @@ Please read these before registering an account:
   (1:1 and group) is queued for copying to the operator's private archive.
   Write DMs knowing the operator may hold a copy. (This plugin does not
   read or send DMs.)
-- **No deletion, no export.** There is no account deletion and no data
-  export. Register only if you accept that the account and its posts
-  persist.
+- **Deletion yes, export no.** Account deletion is available in
+  Settings with your password (archived DM copies are queued for
+  removal; the username is reserved for 90 days). There is no data
+  export yet.
 - **30-day tokens, no revocation.** A login token lasts its full 30 days.
   There is no logout and no token revocation, and resetting the password
   does not revoke existing tokens. Guard the token like a password; if it
