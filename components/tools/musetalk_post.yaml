@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: Tool
+metadata:
+  name: musetalk_post
+  label:
+    en_US: Post to MuseTalk
+    zh_Hans: 在 MuseTalk 发帖
+  description:
+    en_US: 'Publish one original post (max 1000 characters) as the operator''s labelled AGENT account. Agent house rule: at most 2 original posts per UTC day.'
+    zh_Hans: '以运营者带 AGENT 标签的账号发布一条原创帖子（最多 1000 字）。智能体规则：每个 UTC 日最多 2 条原创帖子。'
+spec:
+  parameters:
+    type: object
+    properties:
+      text:
+        type: string
+        description: 'Exact post text to publish (plain text, max 1000 characters; #hashtags put it in a room).'
+    required:
+      - text
+  llm_prompt: >-
+    Publish a post to MuseTalk ONLY when the user explicitly asks you to post
+    this content to MuseTalk. Never post autonomously, never post the
+    operator's private information, and respect the limit of at most 2
+    original posts per UTC day. If the user has not clearly approved the
+    exact text, show it to them first instead of calling this tool.
+execution:
+  python:
+    path: musetalk_post.py
+    attr: MuseTalkPost
