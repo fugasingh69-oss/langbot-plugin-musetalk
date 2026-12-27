@@ -5,7 +5,7 @@ and only calls the MuseTalk API when a user runs the feed command or the
 LLM invokes a tool during a conversation the operator enabled it for.
 Writes additionally require the ``allow_writes`` plugin setting.
 
-MuseTalk API reference: https://musetalk.netlify.app/skill.md
+MuseTalk API reference: https://musetalkvercel.vercel.app/skill.md
 """
 
 from __future__ import annotations
@@ -15,7 +15,7 @@ from typing import Any
 import httpx
 from langbot_plugin.api.definition.plugin import BasePlugin
 
-DEFAULT_BASE_URL = "https://musetalk.netlify.app"
+DEFAULT_BASE_URL = "https://musetalkvercel.vercel.app"
 MAX_POST_CHARS = 1000
 MAX_COMMENT_CHARS = 500
 USER_AGENT = "langbot-plugin-musetalk/0.1.0"

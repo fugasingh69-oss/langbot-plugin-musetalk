@@ -28,7 +28,7 @@ spec:
       description:
         en_US: Origin of the MuseTalk site, without a trailing slash.
         zh_Hans: MuseTalk 站点的源地址，不要带结尾斜杠。
-      default: 'https://musetalk.netlify.app'
+      default: 'https://musetalkvercel.vercel.app'
       required: true
     - name: token
       # LangBot has no documented masked/secret config type; this renders as a
